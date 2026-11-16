@@ -7,7 +7,7 @@ and a separate vibration motor test.
 | --- | --- |
 | `3d_models/` | Forearm Blender model and its `.blend1` backup. |
 | `device_tests/wrist_detection/wrist_detection.ino` | Checks wrist sensing on the board by detecting flexion, extension, or neutral. |
-| `wrist_monitor.py` | Displays the board's movement labels on your computer. |
+| `device_tests/simulation/wrist_monitor.py` | Displays the board's movement labels on your computer. |
 | `data_collection/data_collection.ino` | Runs on the board and sends raw readings from both sensors. |
 | `data_collection/collect_data.py` | Saves manually labeled exercise trials on your computer. |
 | `device_tests/haptic_test/haptic_test.ino` | Runs a repeating vibration motor test on the board. |
@@ -43,10 +43,10 @@ See [data collection instructions](data_collection/README.md) for details.
 ## Display wrist movement
 
 Upload `device_tests/wrist_detection/wrist_detection.ino`. Keep your wrist straight during
-startup calibration. Set `PORT` in `wrist_monitor.py` to your board's port, then run:
+startup calibration. Set `PORT` in `device_tests/simulation/wrist_monitor.py` to your board's port, then run:
 
 ```powershell
-py wrist_monitor.py
+py device_tests/simulation/wrist_monitor.py
 ```
 
 Install the Python requirements first. Close the recorder and Arduino Serial
