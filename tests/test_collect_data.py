@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import collect_data as collector
+from data_collection import collect_data as collector
 
 
 def sample(timestamp, values=None):
@@ -97,6 +97,7 @@ class CollectionTests(unittest.TestCase):
     def test_defaults_and_validation(self):
         args = collector.build_parser().parse_args(["--port", "COM11", "--participant", "P001"])
         self.assertEqual(args.target, 50)
+        self.assertEqual(args.output, Path(__file__).resolve().parents[1] / "data")
         for value in ("0", "-1", "1.5", "oops"):
             with self.assertRaises(argparse.ArgumentTypeError):
                 collector.positive_int(value)
@@ -114,7 +115,7 @@ class CollectionTests(unittest.TestCase):
             connection = mock.MagicMock()
             serial = types.SimpleNamespace(Serial=mock.Mock(return_value=connection), SerialException=OSError)
             answers = ["1", "2", "", "n", "2", "", "y", "3", "", "y", "4", "", "y"]
-            arguments = ["collect_data.py", "--port", "COM11", "--participant", "P001", "--session", "S01",
+            arguments = ["data_collection/collect_data.py", "--port", "COM11", "--participant", "P001", "--session", "S01",
                          "--target", "1", "--output", temporary]
             with mock.patch.dict("sys.modules", {"serial": serial}), mock.patch("sys.argv", arguments), \
                  mock.patch("builtins.input", side_effect=answers), mock.patch("builtins.print"), \
@@ -130,7 +131,7 @@ class CollectionTests(unittest.TestCase):
             for movement, quality in collector.LABELS.values():
                 collector.save_trial(Path(temporary), rows, "P001", "S01", movement, quality, "2026-11-16T12:00:00+00:00")
             serial = types.SimpleNamespace(Serial=mock.Mock(), SerialException=OSError)
-            arguments = ["collect_data.py", "--port", "COM11", "--participant", "P001", "--session", "S01",
+            arguments = ["data_collection/collect_data.py", "--port", "COM11", "--participant", "P001", "--session", "S01",
                          "--target", "1", "--output", temporary]
             with mock.patch.dict("sys.modules", {"serial": serial}), mock.patch("sys.argv", arguments), \
                  mock.patch("builtins.print"):

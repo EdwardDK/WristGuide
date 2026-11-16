@@ -3,7 +3,7 @@
 #include <Adafruit_LSM6DSOX.h>
 #include <Adafruit_Sensor.h>
 
-// Same sensor setup as test/test.ino; use this sketch for data collection.
+// Same sensor setup as wrist_detection/wrist_detection.ino; use this sketch for data collection.
 LSM6DS3 forearmIMU(I2C_MODE, 0x6A);
 Adafruit_LSM6DSOX handIMU;
 uint32_t nextSample = 0;

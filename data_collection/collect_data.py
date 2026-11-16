@@ -77,7 +77,7 @@ def wait_for_sensor(connection, timeout=15, clock=time.monotonic):
     while clock() < deadline:
         if read_sample(connection) is not None:
             return
-    raise RuntimeError("No sensor data. Upload ml_collection/ml_collection.ino and check the port.")
+    raise RuntimeError("No sensor data. Upload data_collection/data_collection.ino and check the port.")
 
 
 def record(connection, duration, clock=time.monotonic):
@@ -197,7 +197,7 @@ def build_parser():
     parser.add_argument("--seconds", type=positive, default=5.0)
     parser.add_argument("--target", type=positive_int, default=50)
     parser.add_argument("--baud", type=positive_int, default=115200)
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent / "data")
+    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent.parent / "data")
     return parser
 
 

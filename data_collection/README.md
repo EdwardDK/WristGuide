@@ -15,13 +15,13 @@ You supply the label and confirm whether to keep each recording.
 
 ## Hardware setup
 
-Upload `ml_collection/ml_collection.ino` using the board configuration and
-libraries used by `test/test.ino`: Seeed LSM6DS3, Adafruit LSM6DS, and Adafruit
+Upload `data_collection/data_collection.ino` using the board configuration and
+libraries used by `wrist_detection/wrist_detection.ino`: Seeed LSM6DS3, Adafruit LSM6DS, and Adafruit
 Unified Sensor. It reads the onboard forearm IMU and external hand IMU with the
-existing wiring. This sketch streams raw data; upload `test/test.ino` again to
-use the movement display in `example.py`.
+existing wiring. This sketch streams raw data; upload `wrist_detection/wrist_detection.ino` again to
+use the movement display in `wrist_monitor.py`.
 
-Close Arduino Serial Monitor and `example.py` before opening the recorder.
+Close Arduino Serial Monitor and `wrist_monitor.py` before opening the recorder.
 
 ## Record and resume
 
@@ -29,7 +29,7 @@ From the repository root:
 
 ```powershell
 py -m pip install -r requirements.txt
-py collect_data.py --port COM11 --participant P001 --session S001
+py data_collection/collect_data.py --port COM11 --participant P001 --session S001
 ```
 
 Change COM11 to your board's port. Use anonymous participant IDs. Keep the same
@@ -46,7 +46,7 @@ shows each class's progress and prevents recording beyond the target. Quit with
 Optional settings:
 
 ```powershell
-py collect_data.py --port COM11 --participant P001 --session S001 --seconds 8 --target 50
+py data_collection/collect_data.py --port COM11 --participant P001 --session S001 --seconds 8 --target 50
 ```
 
 Adjust `--seconds` to fit a single repetition. `--target` changes the per-class
@@ -54,7 +54,8 @@ goal. `--output` chooses a different data folder; `--baud` defaults to 115200.
 
 ## Saved data
 
-Each accepted trial has a separate CSV under:
+Each accepted trial has a separate CSV under `data/` at the repository root
+(the same location as before the folder reorganization):
 
 ```text
 data/
