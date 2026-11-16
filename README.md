@@ -5,12 +5,17 @@ and a separate vibration motor test.
 
 | File or folder | Purpose |
 | --- | --- |
-| `wrist_detection/wrist_detection.ino` | Runs on the board and detects flexion, extension, or neutral. |
+| `device_tests/wrist_detection/wrist_detection.ino` | Checks wrist sensing on the board by detecting flexion, extension, or neutral. |
 | `wrist_monitor.py` | Displays the board's movement labels on your computer. |
 | `data_collection/data_collection.ino` | Runs on the board and sends raw readings from both sensors. |
 | `data_collection/collect_data.py` | Saves manually labeled exercise trials on your computer. |
-| `haptic_test/haptic_test.ino` | Runs a repeating vibration motor test on the board. |
+| `device_tests/haptic_test/haptic_test.ino` | Runs a repeating vibration motor test on the board. |
 | `tests/` | Automated checks for the recorder; these do not run on the board. |
+
+`device_tests/` contains manual hardware checks that you upload to your board.
+`tests/` checks the Python recorder on your computer with simulated sensor data:
+reading samples, saving trials, resuming counts, enforcing targets, and handling
+stream errors. It requires no connected board.
 
 Upload one Arduino sketch at a time. Each `.ino` file is in a matching folder so
 it can be opened in the Arduino IDE. Movement detection, data collection, and the
@@ -36,7 +41,7 @@ See [data collection instructions](data_collection/README.md) for details.
 
 ## Display wrist movement
 
-Upload `wrist_detection/wrist_detection.ino`. Keep your wrist straight during
+Upload `device_tests/wrist_detection/wrist_detection.ino`. Keep your wrist straight during
 startup calibration. Set `PORT` in `wrist_monitor.py` to your board's port, then run:
 
 ```powershell

@@ -16,9 +16,9 @@ You supply the label and confirm whether to keep each recording.
 ## Hardware setup
 
 Upload `data_collection/data_collection.ino` using the board configuration and
-libraries used by `wrist_detection/wrist_detection.ino`: Seeed LSM6DS3, Adafruit LSM6DS, and Adafruit
+libraries used by `device_tests/wrist_detection/wrist_detection.ino`: Seeed LSM6DS3, Adafruit LSM6DS, and Adafruit
 Unified Sensor. It reads the onboard forearm IMU and external hand IMU with the
-existing wiring. This sketch streams raw data; upload `wrist_detection/wrist_detection.ino` again to
+existing wiring. This sketch streams raw data; upload `device_tests/wrist_detection/wrist_detection.ino` again to
 use the movement display in `wrist_monitor.py`.
 
 Close Arduino Serial Monitor and `wrist_monitor.py` before opening the recorder.
