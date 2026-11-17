@@ -6,6 +6,7 @@ and a separate vibration motor test.
 | File or folder | Purpose |
 | --- | --- |
 | `3d_models/` | Forearm Blender model and its `.blend1` backup. |
+| `device_tests/axis_check/axis_check.ino` | Identifies the onboard sensor axes before mounting the XIAO. |
 | `device_tests/wrist_detection/wrist_detection.ino` | Checks wrist sensing on the board by detecting flexion, extension, or neutral. |
 | `device_tests/simulation/wrist_monitor.py` | Displays the board's movement labels on your computer. |
 | `data_collection/data_collection.ino` | Runs on the board and sends raw readings from both sensors. |
